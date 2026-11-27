@@ -22,8 +22,6 @@ namespace DigitalClockWpf
     /// </summary>
     public partial class MainWindow : Window
     {
-        private double _tickVolume = 0;
-
         public MainWindow()
         {
             InitializeComponent();
@@ -43,8 +41,7 @@ namespace DigitalClockWpf
 
                 Time_TextBlock.Text = longTimeString;
 
-                if (_tickVolume > 0)
-                    PlayTick(int.Parse(longTimeString.Last().ToString() ?? "0"));
+                PlayDing(now.Minute);
 
                 string filePath = Path.Combine(Environment.CurrentDirectory, "date-time.txt");
                 File.WriteAllText(filePath, $"{now.ToShortDateString()}    {longTimeString}", Encoding.UTF8);
@@ -52,19 +49,22 @@ namespace DigitalClockWpf
             timer.Start();
         }
 
-        private void PlayTick(int sec)
+        private int _dingPlayedMinute = -1;
+
+        private void PlayDing(int minute)
         {
-            if (sec % 2 == 0)
-                Big_Player.Play();
-            else
-                Small_Player.Play();
+            if (Ding_Player.Volume > 0 && _dingPlayedMinute != minute &&
+                minute % 5 == 0)
+            {
+                Ding_Player.Play();
+                _dingPlayedMinute = minute;
+            }
         }
 
         private void SetVolume(double volume)
         {
-            _tickVolume = volume;
-            Big_Player.Volume = volume;
-            Small_Player.Volume = volume;
+            Ding_Player.Volume = volume;
+            Ding_Player.Play();
         }
 
         private void Player_MediaEnded(object sender, RoutedEventArgs e)

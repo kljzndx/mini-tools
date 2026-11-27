@@ -23,20 +23,19 @@
                         <MenuItem Header="80%" Tag="0.8" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
                         <MenuItem Header="70%" Tag="0.7" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
                         <MenuItem Header="60%" Tag="0.6" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
-                        <MenuItem Header="50%" Tag="0.5" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
+                        <MenuItem Header="50%" Tag="0.5" IsCheckable="True" IsChecked="True" Click="VolumeChange_MenuItem_Click"/>
                         <MenuItem Header="40%" Tag="0.4" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
                         <MenuItem Header="30%" Tag="0.3" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
                         <MenuItem Header="20%" Tag="0.2" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
                         <MenuItem Header="10%" Tag="0.1" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
-                        <MenuItem Header="禁用" Tag="0" IsCheckable="True" IsChecked="True" Click="VolumeChange_MenuItem_Click"/>
+                        <MenuItem Header="禁用" Tag="0" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
                     </MenuItem.Items>
                 </MenuItem>
                 <MenuItem x:Name="Exit_MenuItem" Header="退出" Click="Exit_MenuItem_Click"/>
             </ContextMenu>
         </Grid.ContextMenu>
 
-        <MediaElement x:Name="Big_Player" Source="Assets/tick-big.wav" LoadedBehavior="Manual" MediaEnded="Player_MediaEnded"/>
-        <MediaElement x:Name="Small_Player" Source="Assets/tick-small.wav" LoadedBehavior="Manual" MediaEnded="Player_MediaEnded"/>
+        <MediaElement x:Name="Ding_Player" Source="Assets/ding.mp3" Volume="0.5" LoadedBehavior="Manual" MediaEnded="Player_MediaEnded"/>
         <TextBlock x:Name="Time_TextBlock" Text="22:33:44" FontSize="36" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
     </Grid>
 </Window>

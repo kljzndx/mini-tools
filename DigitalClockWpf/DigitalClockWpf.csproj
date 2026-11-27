@@ -8,13 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="Assets\tick-big.wav">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="Assets\tick-small.wav">
+    <Content Include="Assets\ding.mp3">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
