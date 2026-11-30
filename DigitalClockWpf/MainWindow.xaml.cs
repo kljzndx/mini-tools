@@ -1,4 +1,6 @@
-﻿using System;
+﻿using NAudio.Wave;
+
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -22,8 +24,16 @@ namespace DigitalClockWpf
     /// </summary>
     public partial class MainWindow : Window
     {
+        private WaveOut _player;
+
         public MainWindow()
         {
+            string path = Path.Join(Path.GetDirectoryName(Environment.ProcessPath), "Assets/ding.mp3");
+            _player = new WaveOut();
+            _player.Init(new AudioFileReader(path).ToWaveProvider());
+            _player.Volume = 0.5f;
+            _player.PlaybackStopped += (s, e) => _player.Init(new AudioFileReader(path).ToWaveProvider());
+
             InitializeComponent();
 
             this.Left = SystemParameters.WorkArea.Width - this.Width;
@@ -53,26 +63,18 @@ namespace DigitalClockWpf
 
         private void PlayDing(int minute)
         {
-            if (Ding_Player.Volume > 0 && _dingPlayedMinute != minute &&
+            if (_player.Volume > 0 && _dingPlayedMinute != minute &&
                 minute % 5 == 0)
             {
-                Ding_Player.Play();
+                _player.Play();
                 _dingPlayedMinute = minute;
             }
         }
 
         private void SetVolume(double volume)
         {
-            Ding_Player.Volume = volume;
-            Ding_Player.Play();
-        }
-
-        private void Player_MediaEnded(object sender, RoutedEventArgs e)
-        {
-            if (sender is not MediaElement ply)
-                return;
-
-            ply.Stop();
+            _player.Volume = (float)volume;
+            _player.Play();
         }
 
         private void VolumeChange_MenuItem_Click(object sender, RoutedEventArgs e)

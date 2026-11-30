@@ -35,7 +35,6 @@
             </ContextMenu>
         </Grid.ContextMenu>
 
-        <MediaElement x:Name="Ding_Player" Source="Assets/ding.mp3" Volume="0.5" LoadedBehavior="Manual" MediaEnded="Player_MediaEnded"/>
         <TextBlock x:Name="Time_TextBlock" Text="22:33:44" FontSize="36" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
     </Grid>
 </Window>
