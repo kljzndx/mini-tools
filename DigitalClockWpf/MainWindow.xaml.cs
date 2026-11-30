@@ -24,15 +24,13 @@ namespace DigitalClockWpf
     /// </summary>
     public partial class MainWindow : Window
     {
+        private static readonly string DingPath = Path.Join(Path.GetDirectoryName(Environment.ProcessPath), "Assets/ding.mp3");
         private WaveOut _player;
 
         public MainWindow()
         {
-            string path = Path.Join(Path.GetDirectoryName(Environment.ProcessPath), "Assets/ding.mp3");
             _player = new WaveOut();
-            _player.Init(new AudioFileReader(path).ToWaveProvider());
             _player.Volume = 0.5f;
-            _player.PlaybackStopped += (s, e) => _player.Init(new AudioFileReader(path).ToWaveProvider());
 
             InitializeComponent();
 
@@ -51,7 +49,7 @@ namespace DigitalClockWpf
 
                 Time_TextBlock.Text = longTimeString;
 
-                PlayDing(now.Minute);
+                AutoPlayDing(now.Minute);
 
                 string filePath = Path.Combine(Environment.CurrentDirectory, "date-time.txt");
                 File.WriteAllText(filePath, $"{now.ToShortDateString()}    {longTimeString}", Encoding.UTF8);
@@ -59,14 +57,20 @@ namespace DigitalClockWpf
             timer.Start();
         }
 
+        private void PlayDing()
+        {
+            _player.Init(new AudioFileReader(DingPath));
+            _player.Play();
+        }
+
         private int _dingPlayedMinute = -1;
 
-        private void PlayDing(int minute)
+        private void AutoPlayDing(int minute)
         {
             if (_player.Volume > 0 && _dingPlayedMinute != minute &&
                 minute % 5 == 0)
             {
-                _player.Play();
+                PlayDing();
                 _dingPlayedMinute = minute;
             }
         }
@@ -74,7 +78,7 @@ namespace DigitalClockWpf
         private void SetVolume(double volume)
         {
             _player.Volume = (float)volume;
-            _player.Play();
+            PlayDing();
         }
 
         private void VolumeChange_MenuItem_Click(object sender, RoutedEventArgs e)
