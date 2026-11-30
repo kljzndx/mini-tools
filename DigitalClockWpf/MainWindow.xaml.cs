@@ -59,6 +59,7 @@ namespace DigitalClockWpf
 
         private void PlayDing()
         {
+            _player.Stop();
             _player.Init(new AudioFileReader(DingPath));
             _player.Play();
         }
