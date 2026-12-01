@@ -76,9 +76,9 @@ namespace DigitalClockWpf
             }
         }
 
-        private void SetVolume(double volume)
+        private void SetVolume(float volume)
         {
-            _player.Volume = (float)volume;
+            _player.Volume = volume;
             PlayDing();
         }
 
@@ -87,7 +87,7 @@ namespace DigitalClockWpf
             if (sender is not MenuItem theItem)
                 return;
 
-            SetVolume(double.Parse((string)theItem.Tag));
+            SetVolume(float.Parse((string)theItem.Tag));
 
             foreach (MenuItem item in Volumes_MenuItem.Items)
             {
