@@ -26,8 +26,8 @@
                         <MenuItem Header="50%" Tag="0.5" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
                         <MenuItem Header="40%" Tag="0.4" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
                         <MenuItem Header="30%" Tag="0.3" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
-                        <MenuItem Header="20%" Tag="0.2" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
-                        <MenuItem Header="10%" Tag="0.1" IsCheckable="True" IsChecked="True" Click="VolumeChange_MenuItem_Click"/>
+                        <MenuItem Header="20%" Tag="0.2" IsCheckable="True" IsChecked="True" Click="VolumeChange_MenuItem_Click"/>
+                        <MenuItem Header="10%" Tag="0.1" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
                         <MenuItem Header="5%" Tag="0.05" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
                         <MenuItem Header="禁用" Tag="0" IsCheckable="True" Click="VolumeChange_MenuItem_Click"/>
                     </MenuItem.Items>

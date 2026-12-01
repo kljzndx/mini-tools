@@ -30,7 +30,7 @@ namespace DigitalClockWpf
         public MainWindow()
         {
             _player = new WaveOut();
-            _player.Volume = 0.1f;
+            _player.Volume = 0.2f;
 
             InitializeComponent();
 
